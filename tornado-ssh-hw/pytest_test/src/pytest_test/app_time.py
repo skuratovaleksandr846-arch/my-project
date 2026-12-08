@@ -1,0 +1,5 @@
+import time
+
+
+def seconds_since_epoch() -> int:
+    return int(time.time())

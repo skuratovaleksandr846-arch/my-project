@@ -1,0 +1,41 @@
+[project]
+name = "pytest-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "skuratovaleksandr846-arch", email = "skuratovaleksandr846@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+pytest-test = "pytest_test:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-mock>=3.17.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = [
+  "-vv",                        # подробный вывод хода теста
+  "--import-mode=importlib",   # меньше проблем с импортами
+]
+markers = [
+  "slow: долгие тесты",
+  "integration: интеграционные тесты",
+  "network: сетевые тесты",
+  "demo_fail: учебные тесты, которые специально падают, чтобы показать diff",
+]

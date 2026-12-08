@@ -1,0 +1,7 @@
+services:
+  python-ssh:
+    build: .
+    ports:
+      - "2222:22"
+    volumes:
+      - ./keys/id_ed25519.pub:/keys/id_ed25519.pub:ro
